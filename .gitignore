@@ -24,3 +24,4 @@ docs/*-Brochure.pdf
 node_modules/
 .cloudflare/
 .dev.vars
+website/
