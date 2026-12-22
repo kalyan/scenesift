@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · SceneSift</title>
+<meta name="description" content="How SceneSift keeps your footage on your computer, and what this website does with the details you send us.">
+<meta name="claude:search" content="Privacy policy page for SceneSift by Flugelsoft Labs: the app keeps footage and results on the user's computer, with no telemetry; the website uses Cloudflare hosting and Google Fonts, sets no cookies, and the contact form sends details by email through Resend. Dark navy legal page.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#111d45;--bg3:#16245a;--line:#233263;--ink:#eef1fa;--mut:#a7b1d1;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Red Hat Text",system-ui,sans-serif}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(22px,2.4vw,27px);font-weight:700;margin-top:1.8em}
+p,li{max-width:70ch}
+p{margin:0 0 1em}
+ul{padding-left:22px;margin:0 0 1em}
+li{margin-bottom:.35em}
+a{color:var(--teal)}
+a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+header{position:sticky;top:0;z-index:5;background:rgba(11,20,51,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px)}
+header .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 22px "Red Hat Display",sans-serif}
+header .logo img{width:34px;height:34px}
+header .back{margin-left:auto;color:var(--mut);text-decoration:none;font-weight:500;font-size:15px}
+header .back:hover{color:var(--ink)}
+main{max-width:820px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,16px) 72px}
+.meta{color:var(--mut);font-size:15px}
+.sum{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 14px 14px 0;padding:18px 22px;margin:28px 0 8px}
+.sum p:last-child,.sum ul:last-child{margin-bottom:0}
+.toc{columns:2;column-gap:32px;font-size:15px;padding-left:20px;margin:24px 0 0}
+@media(max-width:600px){.toc{columns:1}}
+footer{background:#081029;padding:40px max(5vw,16px);color:var(--mut);font-size:14px}
+footer .wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer img{width:180px;margin-bottom:12px}
+footer p{margin:0 0 .6em}
+.legal a{margin-right:16px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="./"><img src="assets/logo-mark.svg" alt="">SceneSift</a>
+  <a class="back" href="./">Back to the SceneSift home page</a>
+</div></header>
+<main>
+<h1>Privacy</h1>
+<p class="meta">Last updated 22 December 2026</p>
+<div class="sum">
+<p><b>In short:</b></p>
+<ul>
+<li>The SceneSift app keeps your footage and everything it finds on your computer. It doesn't send us anything, and it has no usage tracking.</li>
+<li>This website sets no cookies and has no analytics or advertising.</li>
+<li>If you use the contact form, we receive the details you type, by email, and use them only to reply to you.</li>
+</ul>
+</div>
+<ol class="toc">
+<li><a href="#who">Who we are</a></li>
+<li><a href="#app">The SceneSift app</a></li>
+<li><a href="#website">This website</a></li>
+<li><a href="#contact">The contact form</a></li>
+<li><a href="#customers">Customers and licences</a></li>
+<li><a href="#share">Who else handles information</a></li>
+<li><a href="#rights">Your rights</a></li>
+<li><a href="#changes">Changes and contact</a></li>
+</ol>
+
+<h2 id="who">1. Who we are</h2>
+<p>Flugelsoft Labs makes SceneSift and runs this website. For the information you send us through this website or as a customer, we decide how it's used, and we're responsible for it.</p>
+
+<h2 id="app">2. The SceneSift app</h2>
+<p>SceneSift analyses video on your own computer. Your videos, camera streams, detections, number plates, descriptions, face photos, incidents and evidence packs are stored in SceneSift's data folder on that computer:</p>
+<ul>
+<li>macOS: <code>~/Library/Application Support/SceneSift</code></li>
+<li>Windows: <code>%LOCALAPPDATA%\SceneSift</code></li>
+<li>Linux: <code>~/.local/share/scenesift</code></li>
+</ul>
+<p>We never receive any of it, and we can't see it. In particular:</p>
+<ul>
+<li>The dashboard is served only to the computer it runs on (it listens on 127.0.0.1).</li>
+<li>Scene descriptions come from a model running in Ollama on your computer.</li>
+<li>Licence files are checked on your computer; the app doesn't contact us to check them.</li>
+<li>The app contains no usage analytics or crash reporting.</li>
+</ul>
+<p>The app connects to the cameras you add, and nowhere else in normal use. The installers include all the models the app needs; if a model file goes missing, the app downloads a fresh copy from the model's publisher on GitHub, and that request contains no footage or results.</p>
+<p>When you use SceneSift on footage of people, you are responsible for that footage under data protection law, not us. Our <a href="terms.html#use">Terms</a> explain what that means, especially for face recognition.</p>
+
+<h2 id="website">3. This website</h2>
+<ul>
+<li><b>Hosting.</b> Cloudflare hosts this website. Like any web host, it processes your IP address and request details to deliver pages and protect the site from attacks.</li>
+<li><b>Fonts.</b> The page's fonts load from Google Fonts, so your browser sends your IP address to Google when the page opens.</li>
+<li><b>No cookies or tracking.</b> We don't set cookies, and we don't use analytics, advertising or tracking scripts.</li>
+<li><b>Links.</b> WhatsApp and GitHub links take you to those services, whose own privacy policies apply.</li>
+</ul>
+
+<h2 id="contact">4. The contact form</h2>
+<p>When you send the contact form, we receive the name, email address, organisation, phone number, topic and message you type. Our website passes them to Resend, an email delivery service, which emails them to us at <a href="mailto:scenesift@flugelsoft.com">scenesift@flugelsoft.com</a>.</p>
+<ul>
+<li>We use your details only to reply to your enquiry and, if you become a customer, to provide what you've bought.</li>
+<li>We don't add you to a mailing list, and we never sell your details.</li>
+<li>The form blocks spam with a hidden field and a timing check, not with tracking or cookies.</li>
+<li>We keep enquiries for as long as we need them to deal with your request, and for up to two years afterwards unless you become a customer or ask us to delete them sooner.</li>
+</ul>
+
+<h2 id="customers">5. Customers and licences</h2>
+<p>When you buy a licence, we keep the details needed to issue and renew it and to bill you: your name or organisation, contact details, edition, dates and invoices. The licence file itself contains your customer name, edition and dates. We keep invoices for as long as tax law requires.</p>
+
+<h2 id="share">6. Who else handles information</h2>
+<p>We use these services, which may process information outside your country:</p>
+<ul>
+<li>Cloudflare: website hosting.</li>
+<li>Resend: delivering contact form emails.</li>
+<li>Google Fonts: web fonts.</li>
+<li>GitHub: hosting the source code and installer downloads.</li>
+</ul>
+<p>We don't share your information with anyone else unless the law requires us to.</p>
+
+<h2 id="rights">7. Your rights</h2>
+<p>You can ask us to show you, correct or delete the information we hold about you, or to stop using it. Depending on where you live, you may have more rights under laws such as India's Digital Personal Data Protection Act 2023, the UK GDPR or the EU GDPR, including the right to complain to your data protection authority. Contact us and we'll reply within 30 days.</p>
+<p>This website and SceneSift aren't aimed at children.</p>
+
+<h2 id="changes">8. Changes and contact</h2>
+<p>If we change this page, we'll update the date at the top. Questions or requests: <a href="mailto:scenesift@flugelsoft.com">scenesift@flugelsoft.com</a>, WhatsApp <a href="https://wa.me/919864011106">+91-9864011106</a>, or the <a href="./#contact">contact form</a>.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="assets/logo-dark.png" alt="SceneSift" width="1200" height="256">
+      <p>Video analysis that stays on your computer.</p>
+      <p>Open source under the AGPL-3.0 licence: <a href="https://github.com/kalyan/scenesift">source code on GitHub</a>.</p>
+      <p>© 2026 Flugelsoft Labs.</p>
+    </div>
+    <div>
+      <p><b style="color:var(--ink)">Business, licensing and reseller enquiries</b><br>WhatsApp <a href="https://wa.me/919864011106">+91-9864011106</a></p>
+      <p class="legal"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

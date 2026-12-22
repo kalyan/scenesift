@@ -5,7 +5,7 @@
 import sys
 from pathlib import Path
 
-from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs, collect_submodules
+from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs, collect_submodules, copy_metadata
 
 ROOT = Path(SPECPATH).parent
 
@@ -30,6 +30,9 @@ datas = [
 ]
 datas += [(str(MODELS / m), str(Path("models") / Path(m).parent)) for m in model_files]
 datas += collect_data_files("ultralytics") + collect_data_files("easyocr")
+# Ultralytics checks lap's installed version before tracking; without its metadata it logs
+# "requirement not found" and tries a pip install (blocked offline).
+datas += copy_metadata("lap")
 
 # torchvision's compiled ops (nms, used by OCR and YOLO) are named _C*.so, which the hooks skip.
 import importlib.util  # noqa: E402
@@ -38,7 +41,7 @@ _tv = Path(importlib.util.find_spec("torchvision").origin).parent
 tv_ops = collect_dynamic_libs("torchvision") + [(str(p), "torchvision") for p in _tv.glob("_C*.so")]
 tv_ops += [(str(p), "torchvision") for p in _tv.glob("_C*.pyd")]
 
-hidden = collect_submodules("uvicorn") + collect_submodules("vsa") + ["pystray"]
+hidden = collect_submodules("uvicorn") + collect_submodules("vsa") + ["pystray", "lap"]
 if sys.platform == "darwin":
     hidden += ["pystray._darwin"]
 elif sys.platform == "win32":
