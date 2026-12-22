@@ -244,3 +244,9 @@ use: `qwen2.5vl:3b` is licensed for research only.
 Business, licensing and reseller enquiries: WhatsApp +91-9864011106.
 
 © 2026 Flugelsoft Labs.
+
+## Website
+
+The marketing site is plain HTML in [`docs/website`](docs/website), hosted on Cloudflare Pages:
+connected to this repository, no build command, output directory `docs/website`. Every push to
+`main` goes live; other branches get preview addresses. `docs/website/_headers` sets caching.
