@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block page %}incidents{% endblock %}
+{% block content %}
+<h1>Incident review</h1>
+<p class="muted" style="max-width:900px;margin-top:-6px">Analyse recordings of a violent incident to find the moments of violence and
+  rank <b>persons of interest</b> for a human reviewer. Everyone is labelled anonymously (Person A, B, C…) and linked across cameras by
+  appearance, not by face. The software flags; it does not decide who is responsible. A reviewer confirms each person against the footage
+  before anything goes into the evidence pack.</p>
+{% if not lic.incident_review %}
+<div class="banner">Incident analysis needs a Professional or Site licence ({{ lic.edition }} now). Incidents already
+  analysed, reviews and evidence packs stay available. See <a href="/licence">Licence</a>.</div>
+{% endif %}
+<section class="panel" style="margin-bottom:18px">
+  <h2>New incident</h2>
+  <form id="new-incident">
+    <div class="row" style="margin-bottom:10px">
+      <input name="name" placeholder="Incident name, e.g. High Street disorder 21 Dec" required style="width:340px">
+      <input name="notes" placeholder="Notes (crime reference, location, time)" class="grow">
+    </div>
+    <div class="small muted" style="margin-bottom:6px">Recordings of the incident (add files on the Sources page first):</div>
+    <div class="row" style="gap:14px;margin-bottom:12px">
+      {% for f in files %}
+        <label class="small"><input type="checkbox" name="source" value="{{ f.id }}"> {{ f.name }}</label>
+      {% else %}
+        <span class="muted small">No recorded files yet. <a href="/">Add them on Sources</a>.</span>
+      {% endfor %}
+    </div>
+    <button>Create incident</button>
+  </form>
+</section>
+<section class="panel">
+  <table>
+    <thead><tr><th>Incident</th><th>Status</th><th class="num">Recordings</th><th class="num">People</th><th class="num">Confirmed</th><th>Created</th><th></th></tr></thead>
+    <tbody id="incidents"></tbody>
+  </table>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/incident.js"></script>{% endblock %}

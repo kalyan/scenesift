@@ -1,0 +1,22 @@
+.venv/
+data/
+samples/
+__pycache__/
+*.pt
+.pytest_cache/
+build/
+dist/
+build-*.log
+licences/
+*.lic
+*.pem
+.claude/settings.local.json
+.DS_Store
+.claude/
+# internal business documents: not for the public repository
+docs/licensing-strategy.html
+docs/Licensing-Strategy.pdf
+# generated media: attach videos to releases instead
+docs/media/voice/
+docs/media/*.mp4
+docs/*-Brochure.pdf

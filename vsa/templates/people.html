@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block page %}people{% endblock %}
+{% block content %}
+<h1>People</h1>
+{% if not lic.faces %}
+<div class="banner">Face recognition is a licensed add-on and is <b>off</b> for this copy ({{ lic.edition }}).
+  People enrolled earlier stay listed. See <a href="/licence">Licence</a>.</div>
+{% elif not faces_enabled %}
+<div class="banner">Face recognition is <b>off</b>. You can enrol people here, but footage is not checked for faces
+  until you set <code>faces: enabled: true</code> in <code>config.yaml</code> and restart. Read
+  “Face recognition and the law” in README.md first.</div>
+{% endif %}
+<section class="panel" style="margin-bottom:16px">
+  <h2>Enrol a person</h2>
+  <form class="row" id="enrol-form">
+    <input name="name" placeholder="Name" required style="width:220px">
+    <input name="notes" placeholder="Notes (optional, e.g. staff, contractor)" class="grow">
+    <input type="file" name="files" accept="image/*" multiple required>
+    <button>Enrol</button>
+  </form>
+  <p class="small muted">Use 2–5 clear, front-facing photos. Faces in footage are matched only against people enrolled here;
+    everyone else is grouped as “Unknown #N”. Nothing is sent online.</p>
+</section>
+<h2>Known people</h2>
+<div class="people" id="known" style="margin-bottom:22px"></div>
+<h2>Unknown faces</h2>
+<p class="small muted">Name a group to turn it into a known person. Using an existing person's name merges them.</p>
+<div class="people" id="unknown"></div>
+{% endblock %}

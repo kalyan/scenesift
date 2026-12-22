@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block page %}sources{% endblock %}
+{% block content %}
+<h1>Sources</h1>
+<div class="grid3">
+  <section class="panel">
+    <h2>Scan a folder on this Mac</h2>
+    <form class="row" id="scan-form">
+      <input class="grow" name="path" placeholder="/Users/you/Footage/2026-12" required>
+      <button>Scan</button>
+    </form>
+    <p class="small muted">Finds every video in the folder and its subfolders.</p>
+  </section>
+  <section class="panel">
+    <h2>Upload videos</h2>
+    <form class="row" id="upload-form">
+      <input class="grow" type="file" name="files" multiple accept="video/*,.mkv,.avi,.ts" required>
+      <button>Upload</button>
+    </form>
+    <p class="small muted">Copies are kept in <span class="mono">data/uploads</span>.</p>
+  </section>
+  <section class="panel">
+    <h2>Add a live camera</h2>
+    <form class="row" id="camera-form">
+      <input name="name" placeholder="Name, e.g. Front gate" required style="width:38%">
+      <input class="grow" name="url" placeholder="rtsp://user:pass@192.168.1.20/stream1" required>
+      <button>Add</button>
+    </form>
+    <p class="small muted">RTSP/HTTP stream, or a local file path to test with.</p>
+  </section>
+</div>
+<section class="panel">
+  <table>
+    <thead><tr><th></th><th>Name</th><th>Status</th><th class="num">Length</th><th class="num">People</th>
+      <th class="num">Vehicles</th><th class="num">Plates</th><th class="num">Events</th><th></th></tr></thead>
+    <tbody id="sources"></tbody>
+  </table>
+  <div id="no-sources" class="empty" hidden>No videos yet. Scan a folder, upload files or add a camera.</div>
+</section>
+{% endblock %}

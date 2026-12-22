@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block page %}incident{% endblock %}
+{% block title %}{{ inc.name }} · Incident review{% endblock %}
+{% block content %}
+<div id="incident" data-id="{{ inc.id }}">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px">
+    <h1 style="margin:0">{{ inc.name }} <span class="badge" id="inc-status"></span></h1>
+    <div class="row">
+      <button id="btn-analyse">Analyse</button>
+      <button class="ghost" id="btn-stop" hidden>Stop</button>
+      <input id="reviewer" placeholder="Reviewer name" style="width:160px">
+      <button class="ghost" id="btn-export">Export evidence pack</button>
+      <button class="danger" id="btn-delete">Delete</button>
+    </div>
+  </div>
+  <div class="muted small" id="inc-msg" style="margin-bottom:10px"></div>
+  <div class="banner" style="background:#14202a;border-color:#29506b;color:#bcd9ef">Automated flags for human review. A high score means
+    “check this person's footage first”, not “this person is guilty”. People who were knocked down may also strike back. Confirm only
+    what you can see in the video.</div>
+
+  <details class="panel" id="sync-panel" style="margin-bottom:16px">
+    <summary><b>1. Line up the recordings</b> <span class="muted small" id="sync-summary"></span></summary>
+    <p class="small muted">Find one moment visible or audible in every recording (a flash, a door slam, someone falling). Pause each video
+      on it and press <i>Set sync point</i>. You can also type an offset in seconds. Do this before analysing.</p>
+    <div class="cards" id="sync-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"></div>
+  </details>
+
+  <div class="split" style="grid-template-columns:minmax(0,5fr) minmax(0,4fr)">
+    <div>
+      <h2>2. Persons of interest</h2>
+      <table><thead><tr><th>#</th><th></th><th>Person</th><th class="num">Score</th><th>Why</th><th>Review</th></tr></thead>
+        <tbody id="people"></tbody></table>
+      <div id="no-people" class="empty" hidden>Analyse the incident to see persons of interest.</div>
+      <h2 style="margin-top:22px">Violent segments</h2>
+      <div id="segments" class="evlist" style="max-height:none"></div>
+    </div>
+    <div>
+      <div style="position:sticky;top:64px">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px"><b id="player-label">Player</b><span class="small muted mono" id="player-time"></span></div>
+        <video id="player" controls preload="metadata"></video>
+        <div id="detail" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/incident.js"></script>{% endblock %}

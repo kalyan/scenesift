@@ -1,0 +1,96 @@
+# Builds the installers for macOS, Windows and Linux when a version tag (v1.2.3) is pushed,
+# and attaches them to a draft GitHub release. Nothing here has access to the licence signing key.
+name: Release builds
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            name: mac-arm64
+          - os: windows-latest
+            name: windows
+          - os: ubuntu-22.04
+            name: linux-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          if [ "${{ runner.os }}" != "macOS" ]; then
+            pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          fi
+          pip install -r requirements.txt pyinstaller pystray
+
+      - name: Linux tray libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libayatana-appindicator3-1 gir1.2-ayatanaappindicator3-0.1 libgirepository1.0-dev
+
+      - name: Download models
+        run: python packaging/fetch_models.py
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Build app
+        run: pyinstaller --noconfirm --distpath build/dist --workpath build/work packaging/scenesift.spec
+
+      - name: Version
+        id: v
+        shell: bash
+        run: echo "version=$(python -c 'import vsa;print(vsa.__version__)')" >> "$GITHUB_OUTPUT"
+
+      - name: macOS disk image
+        if: runner.os == 'macOS'
+        run: packaging/make_dmg.sh
+
+      - name: Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DAppVersion=${{ steps.v.outputs.version }} packaging\windows.iss
+
+      - name: Linux archive
+        if: runner.os == 'Linux'
+        run: tar -C build/dist -czf "build/SceneSift-${{ steps.v.outputs.version }}-linux-x64.tar.gz" "SceneSift"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            build/*.dmg
+            build/*-setup.exe
+            build/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          files: dist/*

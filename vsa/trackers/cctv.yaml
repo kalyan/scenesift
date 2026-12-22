@@ -1,0 +1,13 @@
+# BoT-SORT tuned for fixed CCTV cameras sampled at a few frames per second.
+tracker_type: botsort
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.4     # fewer short-lived false tracks
+track_buffer: 60          # keep lost tracks longer (occlusion behind poles, people pausing)
+match_thresh: 0.9         # allow looser box overlap: objects move further between sampled frames
+fuse_score: True
+gmc_method: none          # cameras are fixed: skip camera-motion compensation (faster)
+proximity_thresh: 0.3
+appearance_thresh: 0.8
+with_reid: True           # re-identify by appearance after a miss
+model: auto               # reuse YOLO's own features (no extra model)

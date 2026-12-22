@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block page %}search{% endblock %}
+{% block content %}
+<h1>Search events</h1>
+<form class="filters" id="search-form">
+  <input name="q" placeholder='Try "red van", "AB12", a person&#39;s name, "carrying a bag"' autofocus>
+  <select name="type">
+    <option value="">All types</option>
+    <option value="object">People & vehicles</option>
+    <option value="motion">Motion (with descriptions)</option>
+    <option value="plate">Licence plates</option>
+    <option value="text">Text</option>
+    {% if faces_enabled %}<option value="face">Faces</option>{% endif %}
+  </select>
+  <select name="source_id">
+    <option value="">All sources</option>
+    {% for s in sources %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}
+  </select>
+  <input type="datetime-local" name="from" title="From">
+  <input type="datetime-local" name="to" title="To">
+  <button>Search</button>
+</form>
+<div class="row" style="justify-content:space-between;margin-bottom:10px">
+  <span class="muted small" id="result-count"></span>
+  <span class="row"><a class="btn ghost" id="exp-csv" href="#">Export CSV</a><a class="btn ghost" id="exp-json" href="#">Export JSON</a></span>
+</div>
+<div class="cards" id="results"></div>
+{% endblock %}

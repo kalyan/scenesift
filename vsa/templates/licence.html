@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block page %}licence{% endblock %}
+{% block content %}
+<h1>Licence</h1>
+{% if lic.banner %}<div class="banner">{{ lic.banner }}</div>{% endif %}
+<div class="grid3" style="grid-template-columns:1fr 1fr">
+  <section class="panel">
+    <h2>This copy</h2>
+    <dl class="kv">
+      <dt>Edition</dt><dd><b>{{ lic.edition }}</b></dd>
+      {% if lic.licence %}
+        <dt>Licensed to</dt><dd>{{ lic.licence.customer }}</dd>
+        <dt>Licence ID</dt><dd class="mono">{{ lic.licence.licence_id }}</dd>
+        <dt>{{ 'Trial ends' if lic.licence.edition == 'trial' else 'Support and updates until' }}</dt><dd>{{ lic.licence.updates_until }}</dd>
+        {% if lic.support %}<dt>Support</dt><dd>{{ lic.support }}</dd>{% endif %}
+        {% if lic.licence.reseller %}<dt>Supplied by</dt><dd>{{ lic.licence.reseller }}</dd>{% endif %}
+      {% endif %}
+      <dt>Live cameras</dt><dd>{{ lic.live_cameras }} at a time</dd>
+      <dt>Incident analysis</dt><dd>{{ 'Included' if lic.incident_review else 'Not included' }}</dd>
+      <dt>Face recognition</dt><dd>{{ 'Included' if lic.faces else 'Not included (add-on)' }}</dd>
+      <dt>App version</dt><dd>{{ version }}, released {{ release_date }}</dd>
+    </dl>
+    <p class="small muted" style="margin-top:12px">{{ lic.message }}</p>
+  </section>
+  <section class="panel">
+    <h2>Install a licence</h2>
+    <form id="licence-form" class="row">
+      <input type="file" name="file" accept=".lic,application/json" required>
+      <button>Install</button>
+    </form>
+    <p class="small muted">Choose the <code>.lic</code> file from Flugelsoft Labs or your reseller. It is checked on this
+      computer; nothing is sent online. A new file replaces the current one.</p>
+    <p class="small muted">Licences are <b>fallback licences</b>: when support and updates end, this version keeps
+      working. Renewing gives you new versions and support. Your recordings, events, incidents and evidence packs are
+      never locked, whatever the licence.</p>
+    <p class="small">Business and licensing enquiries: WhatsApp <a href="https://wa.me/919864011106">+91-9864011106</a></p>
+  </section>
+</div>
+{% endblock %}

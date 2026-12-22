@@ -1,0 +1,70 @@
+# SceneSift configuration.
+# Everything runs locally. Paths are relative to this file.
+
+data_dir: data            # database, thumbnails, uploads, snapshots
+sample_fps: 5             # frames analysed per second of video (higher = slower, better tracking)
+workers: 1                # recorded files processed at the same time
+video_extensions: [.mp4, .avi, .mkv, .mov, .m4v, .ts, .mpg, .mpeg, .wmv, .flv]
+
+motion:
+  min_area_ratio: 0.002   # fraction of the frame that must change to count as motion
+  gap_seconds: 2.0        # motion pauses shorter than this are merged into one event
+  min_duration: 0.5       # shorter motion bursts are ignored
+  warmup_seconds: 2.0     # background model learning time at the start of each video
+  max_event_seconds: 60   # long busy periods are split into events of at most this length
+
+detect:
+  model: yolo11n.pt       # downloaded automatically on first use (~5 MB)
+  device: auto            # auto | mps | cpu
+  conf: 0.35
+  classes: [person, bicycle, car, motorcycle, bus, truck]
+  min_frames: 2           # a track must be seen this many times to count (filters flicker)
+  track_timeout: 3.0      # seconds unseen before a track is closed and saved
+
+ocr:
+  enabled: true           # read licence plates / text on vehicles
+  languages: [en]
+  min_conf: 0.4
+  max_attempts: 6         # OCR attempts per vehicle track
+  scene_text: false       # also read any text in the key frame of each motion event
+
+describe:
+  enabled: true           # plain-English descriptions via a local Ollama vision model
+  ollama_url: http://127.0.0.1:11434
+  model: qwen2.5vl:3b
+  timeout: 600
+  prompt: >-
+    This is a frame from a security camera. In one or two short sentences, describe
+    what is happening: people, vehicles (with colour and type), and what they are doing.
+    Do not speculate about identity.
+
+faces:
+  # Face recognition is OFF by default. When on, faces of people seen in footage are
+  # matched ONLY against people you enrol on the People page; anyone else is grouped as
+  # "Unknown #N". Nothing is looked up online. In the UK/EU this is biometric
+  # special-category data: see the "Face recognition and the law" section of README.md
+  # before turning it on for real footage.
+  enabled: false
+  match_threshold: 0.363  # SFace cosine similarity; raise to reduce false matches
+  min_face_px: 28         # faces smaller than this (in pixels) are ignored
+  max_attempts: 5         # face checks per person track
+  cluster_unknowns: true  # group unmatched faces as "Unknown #N"
+
+incident:
+  # Incident review (Incidents page): flags persons of interest in a violent incident for
+  # human review. Thresholds are starting points; tune them on your own footage.
+  sample_fps: 10          # punches and kicks are fast: analyse more frames than normal
+  pose_model: yolo11n-pose.pt   # yolo11s-pose.pt is more accurate but about 2.5x slower
+  conf: 0.3
+  reid_threshold: 0.55    # appearance similarity needed to link tracks as the same person
+  segment_gap: 3.0        # seconds of calm that end a violent segment
+  describe_segments: 8    # most violent segments described by the local vision model
+  clip_seconds: 4         # seconds either side of each action in evidence clips
+  strike_speed: 3.5       # wrist speed (torso lengths/s) that counts as a strike
+  kick_speed: 3.5
+
+# Live cameras can also be added from the dashboard. Example:
+# cameras:
+#   - name: front-gate
+#     url: rtsp://user:pass@192.168.1.20:554/stream1
+cameras: []

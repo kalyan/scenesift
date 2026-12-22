@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block page %}summary{% endblock %}
+{% block content %}
+<h1>Summary</h1>
+<section class="panel" style="margin-bottom:16px">
+  <h2>People & vehicles per hour</h2>
+  <div id="chart"></div>
+  <p class="small muted">Times for recorded files are estimated from each file's modified date and length.</p>
+</section>
+<section class="panel">
+  <h2>Totals by source</h2>
+  <table><thead id="totals-head"></thead><tbody id="totals"></tbody></table>
+</section>
+{% endblock %}

@@ -1,0 +1,68 @@
+SCENESIFT — DEMO VIDEO SCRIPT FOR GOOGLE VIDS (ENGLISH)
+Voice: Indian English, male · Tone: warm, confident, calm · Pace: unhurried, about 140–150 words a minute
+Total length: 01:00 · 12 scenes · 1920×1080
+Visuals: the screenshot files are in docs/media/shots/. Title and closing cards are text on a dark navy background.
+If a scene's voiceover runs longer than its time, lengthen that scene; don't speed up the voice.
+
+SCENE 1 [00:00 – 00:04] (4 s) — Title card
+Visual: Text card, dark navy background
+On-screen text: Flugelsoft Labs · SceneSift — From hours of footage to a searchable timeline, in one minute
+Voiceover: Introducing SceneSift, from Flugelsoft Labs.
+
+SCENE 2 [00:04 – 00:09] (5 s) — Step 1: Add footage
+Visual: shots/01-sources.png
+On-screen text: Add footage — Scan a folder, upload files or connect live RTSP cameras. Everything is analysed on this computer.
+Voiceover: Hours of footage? Just add a folder, or a live camera.
+
+SCENE 3 [00:09 – 00:15] (6 s) — Step 2: Every video becomes a timeline
+Visual: shots/02-timeline.png
+On-screen text: Every video becomes a timeline — Motion, people and vehicles are detected and tracked, and each is counted once.
+Voiceover: Every video becomes a clear timeline.
+
+SCENE 4 [00:15 – 00:20] (5 s) — Step 3: Click any event to jump to it
+Visual: shots/03-event-seek.png
+On-screen text: Click any event to jump to it — The player goes straight to that moment, with no scrubbing through hours of video.
+Voiceover: One click, and you are right at that moment.
+
+SCENE 5 [00:20 – 00:26] (6 s) — Step 4: Plain-English descriptions
+Visual: shots/04-descriptions.png
+On-screen text: Plain-English descriptions — A local vision model describes each motion event, so footage is searchable by words.
+Voiceover: Every event, described in plain English.
+
+SCENE 6 [00:26 – 00:31] (5 s) — Step 5: Search across every camera
+Visual: shots/05-search.png
+On-screen text: Search across every camera — Find "hallway", "red van" or part of a plate, then export to CSV or JSON.
+Voiceover: Search every camera, in an instant.
+
+SCENE 7 [00:31 – 00:35] (4 s) — Step 6: See the busy hours
+Visual: shots/06-summary.png
+On-screen text: See the busy hours — Hourly counts per camera, and totals for every recording.
+Voiceover: See exactly when things get busy.
+
+SCENE 8 [00:35 – 00:40] (5 s) — Step 7: Incident review
+Visual: shots/07-incidents.png
+On-screen text: Incident review — For a fight or disorder filmed on several cameras: pick the recordings and analyse.
+Voiceover: An incident caught on several cameras? Use incident review.
+
+SCENE 9 [00:40 – 00:46] (6 s) — Step 8: Persons of interest, ranked for review
+Visual: shots/08-incident.png
+On-screen text: Persons of interest, ranked for review — Anonymous labels and a score breakdown. Flags for a person to check, not verdicts.
+Voiceover: It ranks people for review. But the decision, is always human.
+
+SCENE 10 [00:46 – 00:51] (5 s) — Step 9: A person decides
+Visual: shots/09-person-review.png
+On-screen text: A person decides — Watch each flagged moment, then confirm or dismiss and add notes.
+Voiceover: A reviewer watches each moment, and confirms.
+
+SCENE 11 [00:51 – 00:55] (4 s) — Step 10: Export an evidence pack
+Visual: shots/10-evidence-report.png
+On-screen text: Export an evidence pack — Report, clips and key frames, with SHA-256 hashes of the original files.
+Voiceover: Then export a complete evidence pack, in one click.
+
+SCENE 12 [00:55 – 01:00] (5 s) — Closing card
+Visual: Text card, dark navy background
+On-screen text: Runs entirely on your own computer. Business and reseller enquiries · Single-user and multi-user licensing — WhatsApp +91-9864011106 · © 2026 Flugelsoft Labs
+Voiceover: Everything stays on your own computer. For business and licensing, contact us on WhatsApp.
+
+Credits (closing card or video description): Sample footage: Intel IoT DevKit sample-videos (CC BY 4.0, github.com/intel-iot-devkit/sample-videos), shown with overlays and crops; and OpenCV sample data (vtest.avi).
+© 2026 Flugelsoft Labs. All rights reserved.

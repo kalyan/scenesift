@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SceneSift{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/static/favicon-32.png" sizes="32x32" type="image/png">
+</head>
+<body data-page="{% block page %}{% endblock %}">
+<header class="top">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="26" height="26">SceneSift</a>
+  <nav>
+    <a href="/" class="{{ 'active' if active == 'sources' }}">Sources</a>
+    <a href="/search" class="{{ 'active' if active == 'search' }}">Search</a>
+    <a href="/summary" class="{{ 'active' if active == 'summary' }}">Summary</a>
+    <a href="/incidents" class="{{ 'active' if active == 'incidents' }}">Incidents</a>
+    <a href="/people" class="{{ 'active' if active == 'people' }}">People</a>
+  </nav>
+  <div class="status" id="status"></div>
+</header>
+<main>
+  <div id="banner"></div>
+  {% block content %}{% endblock %}
+</main>
+<footer class="foot">© 2026 Flugelsoft Labs. All rights reserved. · <a href="/licence">Licence</a></footer>
+<script src="/static/app.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
