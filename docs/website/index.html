@@ -190,6 +190,47 @@ footer .legal a{margin-right:16px}
 .dl p{flex:1}
 .dl .btn{align-self:flex-start}
 @media(max-width:860px){.dl{grid-template-columns:minmax(0,1fr)}}
+
+/* checkout dialog */
+.plan button.btn{cursor:pointer;font-family:"Red Hat Text",sans-serif}
+#buy [hidden]{display:none!important}
+#buy{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:20px;padding:0;background:var(--bg);color:var(--ink)}
+#buy::backdrop{background:rgba(4,8,22,.72);backdrop-filter:blur(3px)}
+#buy .in{padding:clamp(20px,3.5vw,34px)}
+#buy .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg3);color:var(--ink);font-size:22px;cursor:pointer}
+#buy h2{font-size:clamp(24px,3vw,32px);margin-right:48px}
+#buy form{display:grid;gap:16px}
+#buy fieldset{border:0;padding:0;margin:0}
+#buy legend{font-weight:600;font-size:15px;margin-bottom:6px}
+#buy .seg{display:flex;gap:8px;flex-wrap:wrap}
+#buy .seg label{flex:1;min-width:140px;display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg2);cursor:pointer;font-weight:600}
+#buy .seg label:has(input:checked){border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+#buy .seg input{accent-color:var(--teal);width:18px;height:18px;flex:none}
+#buy .seg .hint{display:block;font-weight:400}
+#buy .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#buy .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){#buy .g3,#buy .g2{grid-template-columns:minmax(0,1fr)}}
+#buy label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+#buy label.f i{color:var(--yel);font-style:normal}
+#buy input:not([type=radio]),#buy select,#buy textarea{font:16px/1.4 "Red Hat Text",sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+#buy textarea{resize:vertical;min-height:64px}
+#buy :is(input,select,textarea):focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+#buy [aria-invalid=true]{border-color:var(--red)}
+#buy em{font-style:normal;font-weight:500;font-size:14px;color:#ff8a73}
+#buy em:empty{display:none}
+#buy .hint{font-weight:400;color:var(--mut);font-size:13.5px}
+#buy .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#buy .sum-lines{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:6px;font-size:15.5px}
+#buy .sum-lines div{display:flex;justify-content:space-between;gap:16px}
+#buy .sum-lines span{color:var(--mut)}
+#buy .sum-lines .tot{border-top:1px solid var(--line);padding-top:8px;margin-top:4px;font-size:18px}
+#buy .sum-lines .tot span{color:var(--ink);font-weight:600}
+#buy .pay{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#buy .pay button{cursor:pointer}
+#buy .pay button[disabled]{opacity:.6;cursor:wait}
+#buy .status{margin:0;font-weight:600;min-height:1.5em}
+#buy .status.err{color:#ff8a73}
+#buy .done h3{font-size:26px}
 </style>
 </head>
 <body>
@@ -331,7 +372,7 @@ footer .legal a{margin-right:16px}
     <div class="cur" role="group" aria-label="Currency" id="cur"></div>
     <div class="plans" id="plans"></div>
     <div class="extras" id="extras"></div>
-    <p class="small mut" style="margin-top:22px">Prices exclude tax (GST, VAT). Wildlife conservation groups and registered non-profits get 50% off, and education 30% off. Pay for 2 years and save 10%, or 3 years and save 15%. If you don't renew, your version keeps working; renewing brings new versions and support.</p>
+    <p class="small mut" style="margin-top:22px">Buy Starter or Professional online with any major card, UPI or netbanking through Razorpay; your licence file arrives by email within one working day. Prices exclude tax: 18% GST is added for buyers in India. Wildlife conservation groups and registered non-profits get 50% off, and education 30% off: <a href="#contact">ask us</a> for a discounted quote. Pay for 2 years and save 10%, or 3 years and save 15%. If you don't renew, your version keeps working; renewing brings new versions and support.</p>
   </div>
 </section>
 
@@ -460,8 +501,8 @@ footer .legal a{margin-right:16px}
 
   const cur = { USD: ["$", [249, 799, 2499], 40, 300], INR: ["₹", [9999, 32999, 99999], 1499, null], GBP: ["£", [199, 629, 1949], 32, null], EUR: ["€", [229, 749, 2349], 37, null] };
   const plans = [
-    { n: "Starter", d: "For a single site getting started.", li: ["Up to 4 live cameras", "Unlimited recorded files", "Timeline, search, summaries, exports", "Plate reading and descriptions", ["Incident review", 1], "Email support, 2 working days"] },
-    { n: "Professional", top: 1, d: "For security teams and investigators.", li: ["Up to 16 live cameras", "Unlimited recorded files", "Everything in Starter", "Incident review and evidence packs", "Priority email, 1 working day"] },
+    { n: "Starter", buy: "starter", d: "For a single site getting started.", li: ["Up to 4 live cameras", "Unlimited recorded files", "Timeline, search, summaries, exports", "Plate reading and descriptions", ["Incident review", 1], "Email support, 2 working days"] },
+    { n: "Professional", buy: "professional", top: 1, d: "For security teams and investigators.", li: ["Up to 16 live cameras", "Unlimited recorded files", "Everything in Starter", "Incident review and evidence packs", "Priority email, 1 working day"] },
     { n: "Site", d: "For organisations with several locations.", li: ["3 computers, 16 live cameras each", "Unlimited recorded files", "Everything in Professional", "Remote onboarding and training", "Named support contact"] }
   ];
   let c = "USD";
@@ -476,7 +517,8 @@ footer .legal a{margin-right:16px}
         <h3>${pl.n}</h3><span class="mut small">${pl.d}</span>
         <div class="price">${fmt(sym, p[i])} <small>/ year</small></div>
         <ul>${pl.li.map(x => Array.isArray(x) ? `<li class="x">${x[0]} not included</li>` : `<li>${x}</li>`).join("")}</ul>
-        <a class="btn ${pl.top ? "pri" : "sec"}" href="https://wa.me/919864011106?text=${encodeURIComponent("Hello, I'd like a quote for SceneSift " + pl.n + ".")}">Get ${pl.n}</a>
+        ${pl.buy ? `<button type="button" class="btn ${pl.top ? "pri" : "sec"}" data-buy="${pl.buy}">Buy ${pl.n}</button>`
+          : `<a class="btn sec" href="https://wa.me/919864011106?text=${encodeURIComponent("Hello, I'd like a quote for SceneSift " + pl.n + ".")}">Get a quote</a>`}
       </div>`).join("");
     document.getElementById("extras").innerHTML = [
       ["Extra live camera", `${fmt(sym, cam)} / year each`],
@@ -544,5 +586,60 @@ footer .legal a{margin-right:16px}
   });
 })();
 </script>
+
+<dialog id="buy" aria-labelledby="buy-title">
+  <button class="x" type="button" data-close aria-label="Close">×</button>
+  <div class="in">
+    <h2 id="buy-title">Buy SceneSift</h2>
+    <form novalidate>
+      <fieldset><legend>Plan</legend>
+        <div class="seg">
+          <label><input type="radio" name="plan" value="starter"><span>Starter<span class="hint">4 live cameras</span></span></label>
+          <label><input type="radio" name="plan" value="professional" checked><span>Professional<span class="hint">16 live cameras and incident review</span></span></label>
+        </div>
+      </fieldset>
+      <div class="g3">
+        <label class="f">Years of updates and support
+          <select name="years"><option value="1">1 year</option><option value="2">2 years (save 10%)</option><option value="3">3 years (save 15%)</option></select></label>
+        <label class="f">Extra live cameras
+          <input name="extraCameras" type="number" min="0" max="32" step="1" value="0" inputmode="numeric"></label>
+        <label class="f">Currency
+          <select name="currency"><option>INR</option><option selected>USD</option><option>GBP</option><option>EUR</option></select>
+          <span class="hint cur-note" hidden>Buyers in India pay in rupees.</span></label>
+      </div>
+      <div class="g2">
+        <label class="f"><span>Name <i aria-hidden="true">*</i></span><input name="name" autocomplete="name" maxlength="100" required><em data-for="name"></em></label>
+        <label class="f"><span>Email <i aria-hidden="true">*</i> <span class="hint">the licence is sent here</span></span><input name="email" type="email" autocomplete="email" maxlength="200" required><em data-for="email"></em></label>
+      </div>
+      <div class="g2">
+        <label class="f">Organisation<input name="organisation" autocomplete="organization" maxlength="150"><em data-for="organisation"></em></label>
+        <label class="f">Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="40"><em data-for="phone"></em></label>
+      </div>
+      <div class="g2">
+        <label class="f"><span>Country <i aria-hidden="true">*</i></span><select name="country" autocomplete="country" required></select><em data-for="country"></em></label>
+        <div class="in-only g2" hidden style="gap:14px">
+          <label class="f"><span>State <i aria-hidden="true">*</i></span><select name="state"></select><em data-for="state"></em></label>
+          <label class="f">GSTIN <span class="hint">optional, for a B2B invoice</span><input name="gstin" maxlength="15" autocapitalize="characters" spellcheck="false"><em data-for="gstin"></em></label>
+        </div>
+      </div>
+      <label class="f"><span>Billing address <i aria-hidden="true">*</i></span><textarea name="address" rows="2" autocomplete="street-address" maxlength="400" required></textarea><em data-for="address"></em></label>
+      <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <em data-for="plan"></em>
+      <div class="sum-lines" aria-live="polite"></div>
+      <div class="pay">
+        <button class="btn pri" type="submit">Pay</button>
+        <span class="hint">Secure payment by Razorpay: cards, UPI, netbanking and wallets. By paying you agree to our <a href="terms.html" target="_blank">Terms</a>; see how we handle your details in our <a href="privacy.html" target="_blank">Privacy</a> page.</span>
+      </div>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="done" hidden>
+      <h3 tabindex="-1">Thank you, payment received</h3>
+      <p>Your order number is <b class="rcpt"></b>. We've emailed a confirmation to <b class="mail"></b>, and we'll send your licence file there within one working day.</p>
+      <p class="mut">Meanwhile, <a href="#download" data-close>download SceneSift</a>; add the licence on its Licence page when it arrives.</p>
+      <button class="btn sec" type="button" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+<script src="checkout.js" defer></script>
 </body>
 </html>

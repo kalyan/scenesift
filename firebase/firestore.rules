@@ -1,0 +1,11 @@
+rules_version = '2';
+// Browsers never read or write Firestore directly. The website's Cloudflare functions use a
+// service account (which bypasses these rules) to store orders, and the admin dashboard reads
+// them through /api/admin/orders after checking the admin's Google sign-in.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
