@@ -1,7 +1,7 @@
 // POST /api/checkout/order: price the basket on the server, create a Razorpay order and store it.
 import { quote } from "../../_lib/pricing.js";
 import { createOrder } from "../../_lib/razorpay.js";
-import { createDoc } from "../../_lib/firestore.js";
+import { createDoc, serviceAccount } from "../../_lib/firestore.js";
 import { COLLECTION } from "../../_lib/orders.js";
 import { json, oneLine } from "../../_lib/util.js";
 
@@ -37,8 +37,10 @@ export async function onRequestPost({ request, env }) {
   }
   if (Object.keys(errors).length) return json({ ok: false, error: "Please check the highlighted fields.", fields: errors }, 422);
 
-  if (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET || !env.FIREBASE_SERVICE_ACCOUNT) {
-    console.error("checkout: Razorpay or Firebase secrets are not set");
+  let setupOk = Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET);
+  try { serviceAccount(env); } catch (e) { setupOk = false; console.error("checkout:", e.message); }
+  if (!setupOk) {
+    console.error("checkout: Razorpay or Firebase secrets are not set up");
     return json({ ok: false, error: "Online payment isn't switched on yet. Please message us on WhatsApp to buy." }, 503);
   }
 

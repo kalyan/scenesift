@@ -9,8 +9,16 @@ let cached = { token: null, exp: 0 };
 
 export function serviceAccount(env) {
   if (!env.FIREBASE_SERVICE_ACCOUNT) throw new Error("FIREBASE_SERVICE_ACCOUNT is not set");
-  const sa = typeof env.FIREBASE_SERVICE_ACCOUNT === "string" ? JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) : env.FIREBASE_SERVICE_ACCOUNT;
-  if (!sa.project_id || !sa.client_email || !sa.private_key) throw new Error("FIREBASE_SERVICE_ACCOUNT is incomplete");
+  let sa = env.FIREBASE_SERVICE_ACCOUNT;
+  if (typeof sa === "string") {
+    try {
+      sa = JSON.parse(sa.trim());
+    } catch {
+      throw new Error("FIREBASE_SERVICE_ACCOUNT must be the whole service-account JSON file, starting with { and ending with }");
+    }
+  }
+  if (!sa || !sa.project_id || !sa.client_email || !sa.private_key)
+    throw new Error("FIREBASE_SERVICE_ACCOUNT is missing project_id, client_email or private_key: paste the whole JSON file");
   return sa;
 }
 

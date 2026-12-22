@@ -24,9 +24,17 @@ export async function requireAdmin(request, env) {
   const parts = token.split(".");
   if (parts.length !== 3) throw new Error("Sign in first.");
   const dec = new TextDecoder();
-  const header = JSON.parse(dec.decode(b64urlDecode(parts[0])));
-  const claims = JSON.parse(dec.decode(b64urlDecode(parts[1])));
-  const project = env.FIREBASE_PROJECT_ID || serviceAccount(env).project_id;
+  let header, claims;
+  try {
+    header = JSON.parse(dec.decode(b64urlDecode(parts[0])));
+    claims = JSON.parse(dec.decode(b64urlDecode(parts[1])));
+  } catch {
+    throw new Error("Invalid sign-in. Sign in again.");
+  }
+  let project = env.FIREBASE_PROJECT_ID;
+  if (!project) {
+    try { project = serviceAccount(env).project_id; } catch (e) { const err = new Error("Server setup: " + e.message); err.status = 503; throw err; }
+  }
   const jwk = (await signingKeys(env)).find((k) => k.kid === header.kid);
   if (header.alg !== "RS256" || !jwk) throw new Error("Unknown sign-in key.");
   const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
