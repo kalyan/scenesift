@@ -96,6 +96,10 @@ def _evaluation(state: str, message: str, lic: dict | None = None) -> dict:
             "banner": message, "licence": lic, **EVALUATION}
 
 
+def _nice(d: date) -> str:
+    """'21 Dec 2027' on every platform (Windows strftime has no %-d)."""
+    return f"{d.day} {d.strftime('%b %Y')}"
+
 def status(text: str | None, today: date | None = None, release_date: str | date = RELEASE_DATE,
            public_key: str | None = None) -> dict:
     """Work out what this copy of the app may do. `text` is the licence file's content (or None)."""
@@ -118,7 +122,7 @@ def status(text: str | None, today: date | None = None, release_date: str | date
         "faces": lic["edition"] == "trial" or "faces" in (lic.get("addons") or []),
         "updates_until": until.isoformat(), "support": lic.get("support") or ed["support"],
     }
-    nice = until.strftime("%-d %b %Y")
+    nice = _nice(until)
 
     if lic["edition"] == "trial":
         if today > until:
@@ -129,7 +133,7 @@ def status(text: str | None, today: date | None = None, release_date: str | date
                 "banner": f"Trial licence: {left} day(s) left (ends {nice}). To buy, {CONTACT}."}
 
     if release > until + timedelta(days=GRACE_DAYS):
-        msg = (f"This version ({__version__}, released {release.strftime('%-d %b %Y')}) is newer than your "
+        msg = (f"This version ({__version__}, released {_nice(release)}) is newer than your "
                f"licence covers (updates until {nice}). Renew to use it, or reinstall a version released "
                f"before {nice}. Your data is untouched. {CONTACT}.")
         return _evaluation("not_covered", msg, lic)
@@ -137,7 +141,7 @@ def status(text: str | None, today: date | None = None, release_date: str | date
     if today > until:
         grace_end = until + timedelta(days=GRACE_DAYS)
         msg = (f"Support and updates ended on {nice}. This version keeps working. Renew to get new versions and support"
-               + (f" (renew by {grace_end.strftime('%-d %b %Y')} to keep updates without a gap)" if today <= grace_end else "")
+               + (f" (renew by {_nice(grace_end)} to keep updates without a gap)" if today <= grace_end else "")
                + f": {CONTACT}.")
         return {**base, "state": "updates_ended", "message": msg, "banner": msg}
     if (until - today).days <= REMIND_DAYS:
