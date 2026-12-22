@@ -20,3 +20,6 @@ docs/Licensing-Strategy.pdf
 docs/media/voice/
 docs/media/*.mp4
 docs/*-Brochure.pdf
+.wrangler/
+node_modules/
+.cloudflare/

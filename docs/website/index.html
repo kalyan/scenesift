@@ -46,7 +46,7 @@ header nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
 header nav a{color:var(--mut);text-decoration:none;font-weight:500;font-size:15px}
 header nav a:hover{color:var(--ink)}
 header .btn{min-height:40px;padding:0 16px;font-size:15px;white-space:nowrap;flex:none}
-@media(max-width:1100px){header nav{display:none}header .btn{margin-left:auto}}
+@media(max-width:1160px){header nav{display:none}header .btn{margin-left:auto}}
 
 /* hero */
 .hero{padding-top:clamp(36px,5vw,72px);background:radial-gradient(1200px 500px at 80% 10%,#1a2a6a 0,transparent 70%),var(--bg)}
@@ -159,6 +159,29 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 footer img{width:180px;margin-bottom:12px}
 footer p{margin:0 0 .6em}
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);text-align:left;align-items:start}
+.contact .intro .btn{margin-top:6px}
+.contact .small{color:#16245a}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+#contact-form{background:var(--bg);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;box-shadow:0 20px 60px rgba(11,20,51,.35)}
+#contact-form .two-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:560px){#contact-form .two-f{grid-template-columns:minmax(0,1fr)}}
+#contact-form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+#contact-form label i{color:var(--yel);font-style:normal}
+#contact-form input,#contact-form select,#contact-form textarea{font:16px/1.4 "Red Hat Text",sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;box-sizing:border-box}
+#contact-form textarea{resize:vertical;min-height:120px}
+#contact-form :is(input,select,textarea):focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+#contact-form [aria-invalid=true]{border-color:var(--red)}
+#contact-form em{font-style:normal;font-weight:500;font-size:14px;color:#ff8a73;min-height:0}
+#contact-form em:empty{display:none}
+#contact-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#contact-form button{justify-self:start;cursor:pointer}
+.cta #contact-form .btn.pri{background:var(--yel);color:#0b1433}
+#contact-form button[disabled]{opacity:.6;cursor:wait}
+#contact-form .status{margin:0;font-weight:600;min-height:1.6em}
+#contact-form .status.ok{color:var(--teal)}
+#contact-form .status.err{color:#ff8a73}
+
 </style>
 </head>
 <body>
@@ -174,6 +197,7 @@ footer p{margin:0 0 .6em}
       <a href="#privacy">Privacy</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
     </nav>
     <a class="btn pri" href="https://wa.me/919864011106?text=Hello%2C%20I%27d%20like%20a%2030-day%20SceneSift%20trial.">Request a trial</a>
   </div>
@@ -332,13 +356,34 @@ footer p{margin:0 0 .6em}
   </div>
 </section>
 
-<section class="band cta">
-  <div class="wrap">
-    <h2>Try SceneSift free for 30 days</h2>
-    <p class="lead">Every feature, on your own footage. Message us on WhatsApp and we'll set you up.</p>
-    <div class="ctas" style="justify-content:center">
-      <a class="btn pri" href="https://wa.me/919864011106?text=Hello%2C%20I%27d%20like%20a%2030-day%20SceneSift%20trial.">WhatsApp +91-9864011106</a>
+<section class="band cta" id="contact">
+  <div class="wrap contact">
+    <div class="intro">
+      <h2>Talk to us</h2>
+      <p class="lead">Ask for a free 30-day trial, a quote for several computers, or about becoming a reseller. We reply within one working day.</p>
+      <p>Prefer chat? <a class="btn pri" href="https://wa.me/919864011106?text=Hello%2C%20I%27d%20like%20to%20know%20more%20about%20SceneSift.">WhatsApp +91-9864011106</a></p>
+      <p class="small">We use what you send only to reply to you. It isn't added to a mailing list or shared.</p>
     </div>
+    <form id="contact-form" action="/api/contact" method="post" novalidate>
+      <div class="two-f">
+        <label><span class="lt">Name <i aria-hidden="true">*</i></span><input name="name" autocomplete="name" required maxlength="100"><em data-for="name"></em></label>
+        <label><span class="lt">Email <i aria-hidden="true">*</i></span><input name="email" type="email" autocomplete="email" required maxlength="200"><em data-for="email"></em></label>
+      </div>
+      <div class="two-f">
+        <label><span class="lt">Organisation</span><input name="organisation" autocomplete="organization" maxlength="150"></label>
+        <label><span class="lt">Phone or WhatsApp</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      </div>
+      <label><span class="lt">I'm interested in</span>
+        <select name="interest">
+          <option>30-day trial</option><option>Pricing and licences</option><option>Reseller or partner</option><option>Support</option><option>Something else</option>
+        </select>
+      </label>
+      <label><span class="lt">Message <i aria-hidden="true">*</i></span><textarea name="message" rows="5" required maxlength="5000" placeholder="How many cameras or how much footage, and what you'd like to find in it"></textarea><em data-for="message"></em></label>
+      <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="started">
+      <button class="btn pri" type="submit">Send message</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -421,6 +466,46 @@ footer p{margin:0 0 .6em}
   ];
   document.getElementById("faqs").innerHTML = faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 }
+</script>
+<script>
+(() => {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+  const status = form.querySelector(".status"), btn = form.querySelector("button");
+  form.started.value = Date.now();
+  const params = new URLSearchParams(location.search);
+  if (params.get("topic")) for (const o of form.interest.options) if (o.text === params.get("topic")) o.selected = true;
+  const show = (fields = {}) => {
+    for (const em of form.querySelectorAll("em[data-for]")) {
+      const k = em.dataset.for, msg = fields[k] || "";
+      em.textContent = msg; form[k].setAttribute("aria-invalid", msg ? "true" : "false");
+    }
+    const first = Object.keys(fields)[0]; if (first) form[first].focus();
+  };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const local = {};
+    if (!form.name.value.trim()) local.name = "Please enter your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(form.email.value.trim())) local.email = "Please enter a valid email address.";
+    if (form.message.value.trim().length < 10) local.message = "Please write a little more about what you need.";
+    show(local);
+    if (Object.keys(local).length) { status.className = "status err"; status.textContent = "Please check the highlighted fields."; return; }
+    btn.disabled = true; btn.textContent = "Sending…"; status.className = "status"; status.textContent = "";
+    try {
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) {
+        form.reset(); form.started.value = Date.now();
+        status.className = "status ok"; status.textContent = "Thanks, your message is on its way. We'll reply within one working day.";
+      } else {
+        show(out.fields || {});
+        status.className = "status err"; status.textContent = out.error || "Sorry, your message didn't send. Please try again or message us on WhatsApp.";
+      }
+    } catch {
+      status.className = "status err"; status.textContent = "You seem to be offline. Please try again, or message us on WhatsApp.";
+    } finally { btn.disabled = false; btn.textContent = "Send message"; }
+  });
+})();
 </script>
 </body>
 </html>
