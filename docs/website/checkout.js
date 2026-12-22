@@ -16,6 +16,12 @@
 
   const dlg = document.getElementById("buy");
   if (!dlg) return;
+  // Show Buy buttons only when online payment is set up; otherwise the quote links stay.
+  fetch("/api/checkout/status").then((r) => r.json()).then((st) => {
+    if (!st.enabled) return;
+    document.documentElement.classList.add("pay-on");
+    dlg.querySelector(".testmode").hidden = !st.testMode;
+  }).catch(() => {});
   const form = dlg.querySelector("form");
   const $ = (n) => form.elements[n];
   const status = dlg.querySelector(".status");

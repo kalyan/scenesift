@@ -193,6 +193,8 @@ footer .legal a{margin-right:16px}
 
 /* checkout dialog */
 .plan button.btn{cursor:pointer;font-family:"Red Hat Text",sans-serif}
+html:not(.pay-on) :is([data-buy],.pay-only),html.pay-on .quote-alt{display:none}
+#buy .testmode{background:rgba(247,228,99,.12);border:1px solid rgba(247,228,99,.4);color:var(--yel);border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:14.5px;font-weight:600}
 #buy [hidden]{display:none!important}
 #buy{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:20px;padding:0;background:var(--bg);color:var(--ink)}
 #buy::backdrop{background:rgba(4,8,22,.72);backdrop-filter:blur(3px)}
@@ -372,7 +374,7 @@ footer .legal a{margin-right:16px}
     <div class="cur" role="group" aria-label="Currency" id="cur"></div>
     <div class="plans" id="plans"></div>
     <div class="extras" id="extras"></div>
-    <p class="small mut" style="margin-top:22px">Buy Starter or Professional online with any major card, UPI or netbanking through Razorpay; your licence file arrives by email within one working day. Prices exclude tax: 18% GST is added for buyers in India. Wildlife conservation groups and registered non-profits get 50% off, and education 30% off: <a href="#contact">ask us</a> for a discounted quote. Pay for 2 years and save 10%, or 3 years and save 15%. If you don't renew, your version keeps working; renewing brings new versions and support.</p>
+    <p class="small mut" style="margin-top:22px"><span class="pay-only">Buy Starter or Professional online with any major card, UPI or netbanking through Razorpay; your licence file arrives by email within one working day. </span>Prices exclude tax: 18% GST is added for buyers in India. Wildlife conservation groups and registered non-profits get 50% off, and education 30% off: <a href="#contact">ask us</a> for a discounted quote. Pay for 2 years and save 10%, or 3 years and save 15%. If you don't renew, your version keeps working; renewing brings new versions and support.</p>
   </div>
 </section>
 
@@ -517,8 +519,8 @@ footer .legal a{margin-right:16px}
         <h3>${pl.n}</h3><span class="mut small">${pl.d}</span>
         <div class="price">${fmt(sym, p[i])} <small>/ year</small></div>
         <ul>${pl.li.map(x => Array.isArray(x) ? `<li class="x">${x[0]} not included</li>` : `<li>${x}</li>`).join("")}</ul>
-        ${pl.buy ? `<button type="button" class="btn ${pl.top ? "pri" : "sec"}" data-buy="${pl.buy}">Buy ${pl.n}</button>`
-          : `<a class="btn sec" href="https://wa.me/919864011106?text=${encodeURIComponent("Hello, I'd like a quote for SceneSift " + pl.n + ".")}">Get a quote</a>`}
+        ${pl.buy ? `<button type="button" class="btn ${pl.top ? "pri" : "sec"}" data-buy="${pl.buy}">Buy ${pl.n}</button>` : ""}
+        <a class="btn ${pl.top ? "pri" : "sec"}${pl.buy ? " quote-alt" : ""}" href="https://wa.me/919864011106?text=${encodeURIComponent("Hello, I'd like a quote for SceneSift " + pl.n + ".")}">${pl.buy ? "Get " + pl.n : "Get a quote"}</a>
       </div>`).join("");
     document.getElementById("extras").innerHTML = [
       ["Extra live camera", `${fmt(sym, cam)} / year each`],
@@ -591,6 +593,7 @@ footer .legal a{margin-right:16px}
   <button class="x" type="button" data-close aria-label="Close">×</button>
   <div class="in">
     <h2 id="buy-title">Buy SceneSift</h2>
+    <p class="testmode" hidden>Test mode: no real money is charged. Use Razorpay's test cards or UPI ID success@razorpay.</p>
     <form novalidate>
       <fieldset><legend>Plan</legend>
         <div class="seg">
