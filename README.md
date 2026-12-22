@@ -247,6 +247,6 @@ Business, licensing and reseller enquiries: WhatsApp +91-9864011106.
 
 ## Website
 
-The marketing site is plain HTML in [`docs/website`](docs/website), hosted on Cloudflare Pages:
+The marketing site is plain HTML in [`docs/website`](docs/website), hosted on Cloudflare Pages at https://scenesift.flugelsoft.com:
 connected to this repository, no build command, output directory `docs/website`. Every push to
 `main` goes live; other branches get preview addresses. `docs/website/_headers` sets caching.
