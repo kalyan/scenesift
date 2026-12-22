@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SceneSift</title>
-<meta name="claude:search" content="Marketing website for SceneSift, video analysis software by Flugelsoft Labs that finds people, vehicles, plates and events in hours of CCTV footage on the customer's own computer. Deep navy landing page with app screenshots, features, incident review, wildlife use, privacy, pricing in four currencies, FAQ and WhatsApp contact. A software product landing page.">
+<meta name="claude:search" content="Marketing website for SceneSift, video analysis software by Flugelsoft Labs that finds people, vehicles, plates and events in hours of CCTV footage on the customer's own computer. Deep navy landing page with app screenshots, features, incident review, wildlife use, privacy, pricing in four currencies, FAQ, open-source link and WhatsApp contact. A software product landing page.">
 <meta name="description" content="SceneSift finds the moments that matter in hours of video. People, vehicles, plates and plain-English descriptions, searchable across every camera, and nothing leaves your computer.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -347,7 +347,8 @@ footer p{margin:0 0 .6em}
     <div>
       <img src="assets/logo-dark.png" alt="SceneSift" width="1200" height="256">
       <p>Video analysis that stays on your computer.</p>
-      <p>© 2026 Flugelsoft Labs. All rights reserved.</p>
+      <p>Open source under the AGPL-3.0 licence: <a href="https://github.com/kalyan/scenesift">source code on GitHub</a>.</p>
+      <p>© 2026 Flugelsoft Labs.</p>
     </div>
     <div>
       <p><b style="color:var(--ink)">Business, licensing and reseller enquiries</b><br>WhatsApp <a href="https://wa.me/919864011106">+91-9864011106</a></p>
@@ -415,7 +416,8 @@ footer p{margin:0 0 .6em}
     ["How fast is it?", "On a base Apple M2 with 8 GB of memory, it analyses about 10 seconds of video in 4.5 seconds, so recordings are processed faster than real time. Plain-English descriptions take longer and are filled in in the background."],
     ["Does it identify people?", "Not by default. Incident review labels people anonymously and links them across cameras by appearance. Face recognition is an optional add-on that only matches people you enrol, and it should be used only where the law allows."],
     ["What happens if I don't renew?", "Your version keeps working, and your recordings, events and evidence packs are never locked. Renewing gives you new versions and support."],
-    ["Can I try it first?", "Yes. Ask for a 30-day trial with every feature, and try it on your own footage."]
+    ["Can I try it first?", "Yes. Ask for a 30-day trial with every feature, and try it on your own footage."],
+    ["Is SceneSift open source?", "Yes. The source code is public on GitHub under the AGPL-3.0 licence, so anyone can check exactly what it does with footage. Paid plans give you ready-to-install builds, licence files, updates and support."]
   ];
   document.getElementById("faqs").innerHTML = faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 }
