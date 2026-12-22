@@ -244,14 +244,3 @@ use: `qwen2.5vl:3b` is licensed for research only.
 Business, licensing and reseller enquiries: WhatsApp +91-9864011106.
 
 © 2026 Flugelsoft Labs.
-
-## Website
-
-The marketing site is plain HTML in [`docs/website`](docs/website), hosted on Cloudflare Pages at https://scenesift.flugelsoft.com:
-connected to this repository, no build command, output directory `docs/website`. Every push to
-`main` goes live; other branches get preview addresses. `docs/website/_headers` sets caching.
-
-The contact form posts to a Cloudflare Pages Function, [`functions/api/contact.js`](functions/api/contact.js),
-which emails `scenesift@flugelsoft.com` through [Resend](https://resend.com). Set `RESEND_API_KEY`
-as an encrypted variable in the Pages project's settings (never in the code). Optional:
-`CONTACT_TO` and `CONTACT_FROM` (a sender on a domain verified in Resend).
